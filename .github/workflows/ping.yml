@@ -1,0 +1,16 @@
+name: Keep Supabase Project Alive
+
+on:
+  schedule:
+    # يعمل Ping كل 6 ساعات (مثلاً: 12 AM, 6 AM, 12 PM, 6 PM)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # تقدر تشغّله يدويًا من واجهة GitHub
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Gotatu Supabase Project
+        run: |
+          curl -s "https://gotaturvtsikrfyeuhqf.supabase.co" > /dev/null
+          echo "✅ Pinged project at $(date)"
